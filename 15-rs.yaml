@@ -12,6 +12,7 @@ spec:
     matchLabels:
       tier: frontend
       app: guestbook
+  # Pod definition
   template:
     metadata:
       labels:
