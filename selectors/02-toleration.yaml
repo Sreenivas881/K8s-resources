@@ -12,4 +12,6 @@ Spec:
   - key: "gpu"
     operator: "Equal"
     value: "true"
-    effect: "NoSchedule"
+    effect: "NoExecute"
+  nodeSelector:
+    workloads: gpu
