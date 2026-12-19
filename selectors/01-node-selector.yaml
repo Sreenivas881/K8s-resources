@@ -9,4 +9,4 @@ Spec:
     ports:
     - containerport:80
   nodeSelector:
-    project: roboshop
+    project: amazon
