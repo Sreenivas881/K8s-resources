@@ -2,16 +2,16 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: tolerations
-Spec:
+spec:
   containers:
   - name: nginx
     image: nginx:1.26
     ports:
-    - containerport:80
+    - containerPort: 80
   tolerations:
   - key: "gpu"
     operator: "Equal"
     value: "true"
     effect: "NoExecute"
   nodeSelector:
-    workloads: gpu
+    workload: gpu

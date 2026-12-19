@@ -2,12 +2,11 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: nginx
-Spec:
+spec:
   containers:
   - name: nginx
     image: nginx:1.26
     ports:
-    - containerport:80
+    - containerPort: 80
   nodeSelector:
     project: roboshop
-    #topology.kubernetes.io/zone:ap-southeast-2c
