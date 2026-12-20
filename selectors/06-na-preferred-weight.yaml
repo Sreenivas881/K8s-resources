@@ -9,11 +9,10 @@ spec:
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
         - matchExpressions:
-          - key: project
+          - key: kubernetes.io/os
             operator: In
             values:
-            - roboshop
-            - flipkart
+            - linux
 
       preferredDuringSchedulingIgnoredDuringExecution:
       - weight: 1
@@ -21,17 +20,18 @@ spec:
           matchExpressions:
           - key: label-1
             operator: In
-            - ap-southeast-2a
-            - ap-southeast-2b
+            values:
+            - key-1
 
       - weight: 50
         preference:
           matchExpressions:
           - key: label-2
             operator: In
-            - ap-southeast-2a
-            - ap-southeast-2b
+            values:
+            - key-2
 
   containers:
   - name: with-node-affinity
     image: registry.k8s.io/pause:3.8
+
