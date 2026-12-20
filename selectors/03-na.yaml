@@ -5,14 +5,23 @@ metadata:
 Spec:
   affinity:
     nodeAffinity:
-      requiredDuringSchedulingIgnoredDuringExecution:
-        nodeSelectorTerms:
-        - matchExpressions:
+    preferredDuringSchedulingIgnoredDuringExecution:
+      - weight: 1
+        preference:
+          matchExpressions:
           - key: topology.kubernetes.io/zone
-            operator: In # OR condition
+            operator: In
             values:
-            - ap-southeast-2
-            - ap-southeast-2b
+            - ap-southeast-2a
+      #     - ap-southeast-2b
+      # requiredDuringSchedulingIgnoredDuringExecution:
+      #   nodeSelectorTerms:
+      #   - matchExpressions:
+      #     - key: topology.kubernetes.io/zone
+      #       operator: In # OR condition
+      #       values:
+      #       - ap-southeast-2
+      #       - ap-southeast-2b
   containers:
   - name: na
     image: nginx:1.26
