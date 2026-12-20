@@ -2,10 +2,19 @@ apiVersion: v1
 kind: Pod
 metadata:
   name: na
-Spec:
+spec:
+  containers:
+  - name: na
+    image: nginx:1.26
+    ports:
+    - containerPort: 80
+
+  nodeSelector:
+    project: roboshop
+
   affinity:
     nodeAffinity:
-    preferredDuringSchedulingIgnoredDuringExecution:
+      preferredDuringSchedulingIgnoredDuringExecution:
       - weight: 1
         preference:
           matchExpressions:
@@ -13,20 +22,3 @@ Spec:
             operator: In
             values:
             - ap-southeast-2a
-      #     - ap-southeast-2b
-      # requiredDuringSchedulingIgnoredDuringExecution:
-      #   nodeSelectorTerms:
-      #   - matchExpressions:
-      #     - key: topology.kubernetes.io/zone
-      #       operator: In # OR condition
-      #       values:
-      #       - ap-southeast-2
-      #       - ap-southeast-2b
-  containers:
-  - name: na
-    image: nginx:1.26
-    ports:
-    - containerport:80
-  nodeSelector:
-    project: roboshop
-    #topology.kubernetes.io/zone:ap-southeast-2c
